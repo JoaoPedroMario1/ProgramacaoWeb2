@@ -1,5 +1,5 @@
 export class cidadeRequest {
-  idCidade: Number;
-  codCidade: String;
-  nomeCidade: String;
+  idCidade?: number = 0;
+  codCidade: string;
+  nomeCidade: string;
 }

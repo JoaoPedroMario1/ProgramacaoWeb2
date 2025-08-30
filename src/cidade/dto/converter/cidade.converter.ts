@@ -6,7 +6,9 @@ export class ConverterCidade{
   static toCidade(cidadeRequest: CidadeRequest){
      const cidade = new Cidade(); 
 
+     if(cidadeRequest.idCidade != null){
      cidade.idCidade = cidadeRequest.idCidade;
+     }
      cidade.codCidade = cidadeRequest.codCidade;
      cidade.nomeCidade = cidadeRequest.nomeCidade;
 

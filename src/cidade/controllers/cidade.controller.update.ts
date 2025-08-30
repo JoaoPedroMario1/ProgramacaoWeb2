@@ -9,7 +9,7 @@ export class CidadeControllerUpdate {
 
   @HttpCode(HttpStatus.OK)
   @Put('/alterar/:id')
-  update(@Param('id') id:string, @Body() cidadeRequest: CidadeRequest){
+  update(@Param('id') id:number, @Body() cidadeRequest: CidadeRequest){
     console.log("recebendo o id" + id);
     const response = this.cidadeServiceUpdate.update(id, cidadeRequest);
 
