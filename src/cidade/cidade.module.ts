@@ -7,6 +7,7 @@ import { CidadeServiceCreate } from './dto/service/cidade.service.create';
 import { CidadeServiceUpdate } from './dto/service/cidade.service.update';
 import { CidadeServiceRemove } from './dto/service/cidade.service.remove';
 import { CidadeServiceFindall } from './dto/service/cidade.service.findall';
+import { CidadeServiceFindOne } from './dto/service/cidade.service.findone';
 
 
 const cidadeControllers = [
@@ -20,6 +21,7 @@ const cidadeServices = [
   CidadeServiceUpdate,
   CidadeServiceRemove,
   CidadeServiceFindall,
+  CidadeServiceFindOne,
 ]
 @Module({
   imports:[],

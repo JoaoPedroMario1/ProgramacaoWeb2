@@ -1,4 +1,4 @@
-import { Controller, Delete, HttpCode, HttpStatus, Param, Post } from "@nestjs/common";
+import { Controller, Delete, HttpCode, HttpStatus, Param, ParseIntPipe, Post } from "@nestjs/common";
 import { CidadeServiceRemove } from "../dto/service/cidade.service.remove";
 
 @Controller('/remove')
@@ -7,7 +7,7 @@ export class CidadeControllerRemove{
 
     @HttpCode(HttpStatus.OK)
     @Delete('/remover:id')
-    remove(@Param('id') id: string){
+    remove(@Param('id', ParseIntPipe) id: number){
         return this.cidadeServiceRemove.remove(id)
     }
 }

@@ -1,4 +1,4 @@
-import { Controller, Get, HttpCode, HttpStatus, Param } from '@nestjs/common';
+import { Controller, Get, HttpCode, HttpStatus, Param, ParseIntPipe } from '@nestjs/common';
 import { CidadeServiceFindOne } from '../dto/service/cidade.service.findone';
 
 
@@ -7,11 +7,12 @@ import { CidadeServiceFindOne } from '../dto/service/cidade.service.findone';
 
 export class CidadeControllerFindOne {
 
-constructor(private readolny CidadeServiceFindOne: CidadeServiceFindOne){}
+  constructor(private readonly cidadeServiceFindOne: CidadeServiceFindOne){}
 
   @HttpCode(HttpStatus.OK)
   @Get('/listar/:id')
-  findOne(@Param('id') id:string){
+  findOne(@Param('id', ParseIntPipe) id:number){
     const cidade = this.cidadeServiceFindOne.findOne(+id);
+    return cidade;
   }
-} 
+}
