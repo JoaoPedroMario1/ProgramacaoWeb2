@@ -3,14 +3,15 @@ import { CidadeRequest } from '../dto/request/cidade.request';
 import { ConverterCidade } from '../dto/converter/cidade.converter';
 import { CidadeServiceCreate } from '../dto/service/cidade.service.create';
 import { tabelaCidade } from '../dto/service/tabela.service';
+import { ROTA } from 'src/commons/constants/url.sistema';
 
-@Controller('/cidade')
+@Controller(ROTA.CIDADE.BASE) //sempre por rota base no controller
 export class CidadeControllerCreate {
 
   constructor(private readonly cidadeServiceCreate: CidadeServiceCreate){}
 
   @HttpCode(HttpStatus.CREATED)
-  @Post('/criar')
+  @Post(ROTA.CIDADE.CREATE)//POE A ROTA REFERENTE AO QUE VAI FAZER
   create(@Body() cidadeRequest:CidadeRequest){
     const response = this.cidadeServiceCreate.create(cidadeRequest);
 
